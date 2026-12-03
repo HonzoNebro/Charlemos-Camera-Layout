@@ -328,7 +328,7 @@
   "charlemos-camera-layout.ui.config.prompts.macroName": "Nome da macro",
   "charlemos-camera-layout.ui.config.prompts.resetCurrentPlayer": "Restablecer todos os cambios de cámara do xogador seleccionado na escena actual?",
   "charlemos-camera-layout.ui.config.help.geometryBorderRadius": "Redondea bordos. Exemplo: 12px ou 50%.",
-  "charlemos-camera-layout.ui.config.help.geometryTransparentFrame": "En modo módulo, elimina o marco e a sombra nativos de Foundry para que só se vexa o teu propio overlay/marco.",
+  "charlemos-camera-layout.ui.config.help.geometryTransparentFrame": "Elimina o marco e a sombra nativos de Foundry para que só se vexa o teu propio overlay/marco.",
   "charlemos-camera-layout.ui.config.effect.rotate": "Rotar",
   "charlemos-camera-layout.ui.config.effect.scale": "Escalar",
   "charlemos-camera-layout.ui.config.effect.translateX": "Trasladar X",

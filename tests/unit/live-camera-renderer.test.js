@@ -1396,3 +1396,44 @@ test("a detached CameraViews dock still reserves expanded overlay spacing", () =
   applyCameraLayoutsNow(cameraViews);
   assert.equal(dock.view.classList.contains("charlemos-overlay-dock-spaced"), false);
 });
+
+test("transparent native frame applies in native camera control mode without module geometry", () => {
+  const ownerDocument = testDocument();
+  const popped = cameraViewFixture(ownerDocument);
+  popped.view.classList.add("popout");
+  const profile = {
+    enabled: true,
+    cameraControlMode: "native",
+    layouts: {
+      u1: {
+        clipPath: "polygon(0 0, 100% 0, 100% 100%)",
+        geometry: { transparentFrame: true }
+      }
+    }
+  };
+  const cameraViews = {
+    popouts: [],
+    getUserCameraView: () => popped.view,
+    getUserVideoElement: () => null
+  };
+  globalThis.Element = TestElement;
+  globalThis.document = ownerDocument;
+  globalThis.window = ownerDocument.defaultView;
+  globalThis.canvas = { scene: { id: "scene-native-frame" } };
+  globalThis.ui = { webrtc: cameraViews };
+  globalThis.game = {
+    users: { contents: [{ id: "u1", name: "Player One" }] },
+    settings: {
+      get: (_moduleId, key) => key === "sceneProfiles" ? { "scene-native-frame": profile } : false
+    }
+  };
+
+  applyCameraLayoutsNow(cameraViews);
+
+  assert.equal(popped.view.classList.contains("charlemos-geometry-native"), true);
+  assert.equal(popped.view.classList.contains("charlemos-transparent-frame"), true);
+
+  profile.layouts.u1.geometry.transparentFrame = false;
+  applyCameraLayoutsNow(cameraViews);
+  assert.equal(popped.view.classList.contains("charlemos-transparent-frame"), false);
+});
