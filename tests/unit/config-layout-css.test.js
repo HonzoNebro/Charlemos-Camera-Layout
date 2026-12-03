@@ -33,3 +33,9 @@ test("expanded overlays overflow while the native camera viewport remains clippe
   assert.match(css, /\.charlemos-camera-overlay\s*\{[\s\S]*?pointer-events:\s*none;/);
   assert.match(css, /\.charlemos-camera-name\s*\{[\s\S]*?z-index:\s*6;/);
 });
+
+test("transparent frame mode clears pseudo-element shadows of the native video container", () => {
+  assert.match(css, /\.charlemos-camera-view\.charlemos-transparent-frame \.video-container::after/);
+  assert.match(css, /\.charlemos-camera-view\.charlemos-transparent-frame \.camera-container-popout::after/);
+  assert.match(css, /\.charlemos-camera-view\.charlemos-transparent-frame \.camera-container::after,?\s*\{[\s\S]*?box-shadow:\s*none\s*!important;/);
+});

@@ -1149,10 +1149,10 @@ function applyViewStyle(viewElement, videoElement, layout, applyGeometry) {
   const overlayIsExpanded = expandedOverlay(layout);
   viewElement.classList?.toggle?.("charlemos-overlay-expanded", overlayIsExpanded);
   syncGeometryInteractionMode(viewElement, applyGeometry);
-  const transparentFrameEnabled = applyGeometry && layout?.geometry?.transparentFrame;
+  const transparentFrameEnabled = Boolean(layout?.geometry?.transparentFrame);
   syncTransparentFrameMode(viewElement, transparentFrameEnabled);
   if (!overlayIsExpanded) syncExpandedVideoViewport(viewElement, videoElement, layout, false);
-  syncTransparentFrameClipPath(viewElement, layout, transparentFrameEnabled, !overlayIsExpanded);
+  syncTransparentFrameClipPath(viewElement, layout, applyGeometry && transparentFrameEnabled, !overlayIsExpanded);
   if (overlayIsExpanded) syncExpandedVideoViewport(viewElement, videoElement, layout, true);
   syncNativeGeometryInteractionBlock(viewElement);
   syncResizeHandleVisibility(viewElement, applyGeometry);

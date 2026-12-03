@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Transparent native frame now removes the native Foundry frame and shadow in native camera control mode too, not only in module mode.
+- Transparent native frame now also removes the inset shadow drawn by the native video container pseudo-elements.
+
 ## [3.2.0] - 2026-09-02
 
 ### Added
